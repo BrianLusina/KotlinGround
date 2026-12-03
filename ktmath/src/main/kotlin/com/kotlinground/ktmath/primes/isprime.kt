@@ -21,5 +21,18 @@ fun isPrime(number: Int): Boolean {
 }
 
 fun isPrime(number: Long): Boolean {
-    return isPrime(number.toInt())
+    if (number < 2) {
+        return false
+    }
+
+    // Check for divisibility up to square root of the number
+    var divisor: Long = 2
+    while (divisor * divisor <= number) {
+        if ((number % divisor).toInt() == 0) {
+            return false
+        }
+        divisor++
+    }
+
+    return true
 }
