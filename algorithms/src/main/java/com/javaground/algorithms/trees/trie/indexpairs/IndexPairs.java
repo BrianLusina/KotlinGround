@@ -1,4 +1,4 @@
-package com.javaground.algorithms.trie.indexpairs;
+package com.javaground.algorithms.trees.trie.indexpairs;
 
 import com.javaground.datastructures.trees.trie.Trie;
 import com.javaground.datastructures.trees.trie.TrieNode;
