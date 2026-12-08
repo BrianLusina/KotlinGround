@@ -1,5 +1,6 @@
 package com.kotlinground.algorithms.trie.indexpairs
 
+import com.kotlinground.algorithms.trees.trie.indexpairs.indexPairs
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.MethodSource

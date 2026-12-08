@@ -1,4 +1,4 @@
-package com.kotlinground.algorithms.trie.indexpairs
+package com.kotlinground.algorithms.trees.trie.indexpairs
 
 import com.kotlinground.datastructures.trees.trie.Trie
 

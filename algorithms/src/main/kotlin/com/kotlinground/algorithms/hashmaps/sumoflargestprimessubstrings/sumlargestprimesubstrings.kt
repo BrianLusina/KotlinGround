@@ -25,4 +25,3 @@ fun sumOfLargestPrimes(s: String): Long {
     // take the top 3 primes and sum them
     return sortedPrimes.take(3).sum()
 }
-
