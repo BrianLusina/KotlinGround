@@ -50,17 +50,18 @@ class Trie(var root: TrieNode = TrieNode()) {
 
         val result = arrayListOf<String>()
 
+        // every word below the node reached by the given prefix is a match, including the prefix itself if it is a word
         fun dfs(currentNode: TrieNode, prefix: String) {
             if (currentNode.isEnd) {
-                result.add(prefix + currentNode)
+                result.add(prefix)
             }
 
-            for ((char, node) in currentNode.children) {
+            for ((char, node) in currentNode.children.toSortedMap()) {
                 dfs(node, prefix + char)
             }
         }
 
-        dfs(currentNode, word.substring(0, word.length - 1))
+        dfs(currentNode, word)
         return result
     }
 
@@ -71,13 +72,15 @@ class Trie(var root: TrieNode = TrieNode()) {
     fun collectAllWords(): Collection<String> {
         val words = arrayListOf<String>()
 
+        // a word ends at every node marked as the end, but longer words may continue below it, so always keep going.
+        // Children are visited in alphabetical order so the result is deterministic
         fun collectAllWordsHelper(currentNode: TrieNode, word: String) {
-            for ((char, node) in currentNode.children) {
-                if (node.isEnd) {
-                    words.add(word)
-                } else {
-                    collectAllWordsHelper(node, word + char)
-                }
+            if (currentNode.isEnd) {
+                words.add(word)
+            }
+
+            for ((char, node) in currentNode.children.toSortedMap()) {
+                collectAllWordsHelper(node, word + char)
             }
         }
 

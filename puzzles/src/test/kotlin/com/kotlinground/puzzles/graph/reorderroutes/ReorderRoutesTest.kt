@@ -26,8 +26,7 @@ class ReorderRoutesTest {
 
     @Test
     fun `should return 0 from input n = 3, connections = ((1,0), (2,0))`() {
-        val connections =
-            arrayOf(intArrayOf(1, 0), intArrayOf(1, 2), intArrayOf(3, 2), intArrayOf(3, 4))
+        val connections = arrayOf(intArrayOf(1, 0), intArrayOf(2, 0))
         val n = 3
         val expected = 0
         val actual = minReorder(n, connections)

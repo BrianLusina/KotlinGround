@@ -13,14 +13,13 @@ fun generateParenthesis(n: Int): List<String> {
         if (openCount < n) {
             stack.add("(")
             backtrack(openCount + 1, closedCount)
-            stack.removeLast()
             stack.removeAt(stack.size - 1)
         }
 
         if (closedCount < openCount) {
             stack.add(")")
             backtrack(openCount, closedCount + 1)
-            stack.removeLast()
+            stack.removeAt(stack.size - 1)
         }
     }
 

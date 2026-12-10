@@ -29,7 +29,7 @@ class CircularLinkedList<T>(private var head: CircularLinkedListNode<T>? = null)
             head?.next = head
         } else {
             var current = head
-            while (current?.next != head) {
+            while (current?.next !== head) {
                 current = current?.next
             }
             current?.next = newNode
@@ -48,7 +48,7 @@ class CircularLinkedList<T>(private var head: CircularLinkedListNode<T>? = null)
         if (head == null) {
             newNode.next = newNode
         } else {
-            while (current?.next != head) {
+            while (current?.next !== head) {
                 current = current?.next
             }
             current?.next = newNode
@@ -72,12 +72,13 @@ class CircularLinkedList<T>(private var head: CircularLinkedListNode<T>? = null)
                 // moves through the list
                 var current = head
                 // move through the list until we reach the pointer that points back to the head node.
-                while (current?.next != head) {
+                while (current?.next !== head) {
                     current = current?.next
                 }
-                // if the head node equals the next node, that means that this linked list has a length of 1, i.e. just 1
+                // if the head node equals the next node, that means that this linked list has a length of 1, i.e. just
+                // 1
                 // node. The head node can be set to None
-                if (head == head?.next) {
+                if (head === head?.next) {
                     head = null
                 } else {
                     // set the current pointer's next to point to the head's next
@@ -86,29 +87,19 @@ class CircularLinkedList<T>(private var head: CircularLinkedListNode<T>? = null)
                     head = head?.next
                 }
             } else {
-                // we have a situation where the head node's key is not equal to the key, therefore, we need to
-                // traverse the list to find the first node whose key matches the given key. Setting current to the head
-                // node acts as the pointer that we keep track of
-                var current = head
-                // previous pointer helps to keep track of the previous node as we traverse, it is initially set to null
-                var previous: CircularLinkedListNode<T>? = null
-
-                // we iterate through the linked list as long as the next pointer of the current is not equal to
-                // the head node. This is to avoid an infinite loop as this is a circular linked list.
-                while (current?.next != head) {
-                    // we set the previous pointer to the current node to keep track of the node before we reset the
-                    // current pointer to the next node
+                // The head node did not match, so walk the rest of the list looking for the first node whose key
+                // matches. The previous pointer tracks the node before the current one so it can be re-linked to
+                // skip the matching node. The loop stops once it wraps back around to the head, which avoids an
+                // infinite loop in this circular list.
+                var previous = head
+                var current = head?.next
+                while (current !== head) {
+                    if (current?.key == key) {
+                        previous?.next = current?.next
+                        return
+                    }
                     previous = current
-                    // move the current pointer to the next node
                     current = current?.next
-                }
-                // if the current node's key is equal to the key we are searching for
-                if (current?.key == key) {
-                    // we set the previous node's next pointer to point to the current node's next pointer.
-                    // Essentially removing the current node from the list
-                    previous?.next = current.next
-                    // set the current node to the current's next node
-                    current = current.next
                 }
             }
         }
@@ -126,12 +117,13 @@ class CircularLinkedList<T>(private var head: CircularLinkedListNode<T>? = null)
                 // moves through the list
                 var current = head
                 // move through the list until we reach the pointer that points back to the head node.
-                while (current?.next != head) {
+                while (current?.next !== head) {
                     current = current?.next
                 }
-                // if the head node equals the next node, that means that this linked list has a length of 1, i.e. just 1
+                // if the head node equals the next node, that means that this linked list has a length of 1, i.e. just
+                // 1
                 // node. The head node can be set to None
-                if (head == head?.next) {
+                if (head === head?.next) {
                     head = null
                 } else {
                     // set the current pointer's next to point to the head's next
@@ -140,29 +132,19 @@ class CircularLinkedList<T>(private var head: CircularLinkedListNode<T>? = null)
                     head = head?.next
                 }
             } else {
-                // we have a situation where the head node's key is not equal to the key, therefore, we need to
-                // traverse the list to find the first node whose key matches the given key. Setting current to the head
-                // node acts as the pointer that we keep track of
-                var current = head
-                // previous pointer helps to keep track of the previous node as we traverse, it is initially set to null
-                var previous: CircularLinkedListNode<T>? = null
-
-                // we iterate through the linked list as long as the next pointer of the current is not equal to
-                // the head node. This is to avoid an infinite loop as this is a circular linked list.
-                while (current?.next != head) {
-                    // we set the previous pointer to the current node to keep track of the node before we reset the
-                    // current pointer to the next node
+                // The head node did not match, so walk the rest of the list looking for the first node that
+                // matches the given node. The previous pointer tracks the node before the current one so it can be
+                // re-linked to skip the matching node. The loop stops once it wraps back around to the head, which
+                // avoids an infinite loop in this circular list.
+                var previous = head
+                var current = head?.next
+                while (current !== head) {
+                    if (current == node) {
+                        previous?.next = current?.next
+                        return
+                    }
                     previous = current
-                    // move the current pointer to the next node
                     current = current?.next
-                }
-                // if the current node's key is equal to the key we are searching for
-                if (current == node) {
-                    // we set the previous node's next pointer to point to the current node's next pointer.
-                    // Essentially removing the current node from the list
-                    previous?.next = current.next
-                    // set the current node to the current's next node
-                    current = current.next
                 }
             }
         }
@@ -255,7 +237,7 @@ class CircularLinkedList<T>(private var head: CircularLinkedListNode<T>? = null)
         previous?.next = head
 
         val secondList = CircularLinkedList<T>()
-        while (current?.next != head) {
+        while (current?.next !== head) {
             secondList.append(current?.data!!)
             current = current.next
         }
@@ -279,7 +261,7 @@ class CircularLinkedList<T>(private var head: CircularLinkedListNode<T>? = null)
             count += 1
             current = current.next
 
-            if (current == head) {
+            if (current === head) {
                 break
             }
         }

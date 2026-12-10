@@ -149,12 +149,11 @@ fun maximumPairSumStack(head: SinglyLinkedListNode<Int>?): Int {
     var current = head
     var maximumSum = 0
     val size = stack.size
-    var count = 1
 
-    while (count < size / 2) {
+    // each node in the first half is paired with its twin, which is popped off the stack from the back of the list
+    for (ignored in 0 until size / 2) {
         maximumSum = maxOf(maximumSum, current?.data!! + stack.pop())
         current = current.next
-        count++
     }
 
     return maximumSum

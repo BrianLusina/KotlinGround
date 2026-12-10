@@ -30,46 +30,27 @@ class DoublyLinkedList<T>(private var head: DoublyLinkedListNode<T>? = null) :
         }
     }
 
+    /**
+     * Removes the last node of the list and returns it. The last node is found by traversing the list rather than
+     * relying on the tail pointer, as other operations on this list do not keep the tail up to date.
+     */
     override fun pop(): DoublyLinkedListNode<T>? {
-        if (head == null) {
-            return null
+        var lastNode = head ?: return null
+
+        while (true) {
+            lastNode = lastNode.next ?: break
         }
 
-        // instances where the list is of size 1, that is has only 1 node
-        if (head?.next == null) {
-            val node = head
+        val previous = lastNode.previous
+        if (previous == null) {
+            // the list had a single node, so it is now empty
             head = null
-            tail = null
-            return node
+        } else {
+            previous.next = null
+            lastNode.previous = null
         }
-
-        val lastNode = tail
-        val lastNodePrev = tail?.previous
-        lastNodePrev?.next = null
-        tail = lastNodePrev
+        tail = previous
         return lastNode
-
-//        Below is a viable option if we are not keeping track of the tail node in the linked list. This involves
-//        needing to traverse the whole linked list to reach the last node. Note that this ends up being an O(n) operation
-//        var current = head
-//
-//        while (current?.next != null) {
-//            current = current.next
-//        }
-//
-//        //if the current node has a pointer to the previous node
-//        if (current?.previous != null) {
-//            // we assign the previous pointer to a 'temp' variable
-//            val lastNodePrev = current.previous
-//
-//            // then assign the next node to None
-//            lastNodePrev?.next = null
-//
-//            // and lastly set the new tail
-//            tail = lastNodePrev
-//        }
-//
-//        return current
     }
 
     override fun prepend(data: T) {
@@ -210,6 +191,7 @@ class DoublyLinkedList<T>(private var head: DoublyLinkedListNode<T>? = null) :
                 current.next = nodeToInsert
                 nodeToInsert.next = nxt
                 nodeToInsert.previous = current
+                nxt?.previous = nodeToInsert
                 return
             }
             current = current.next
@@ -287,11 +269,13 @@ class DoublyLinkedList<T>(private var head: DoublyLinkedListNode<T>? = null) :
         // re-assign the pointers of the nodes around the node to delete. That is, moving the previous node's next
         // pointer to the current node's next pointer. This essentially 'deletes' the node by the data attribute
         val previous = current.previous
-        previous?.next = current.next
-        if (current.next != null) {
-            current.next?.previous = previous
+        if (previous == null) {
+            // the node being deleted is the head of the list, so the next node becomes the new head
+            head = current.next
+        } else {
+            previous.next = current.next
         }
-        current = null
+        current.next?.previous = previous
         return
     }
 

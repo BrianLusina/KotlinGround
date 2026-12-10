@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 class NumberOfProvincesTest {
     @Test
     fun `should return 0 for an empty grid`() {
-        val isConnected = arrayOf(intArrayOf())
+        val isConnected = emptyArray<IntArray>()
         val expected = 0
         val actual = numberOfProvinces(isConnected)
         assertEquals(expected, actual)

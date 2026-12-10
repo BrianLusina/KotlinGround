@@ -14,7 +14,7 @@ class MergeableValue<T>(
 
     override fun merge(incoming: MergeableValue<T>): MergeableValue<T> = when {
         timestamp < incoming.timestamp -> incoming
-        timestamp >= incoming.timestamp -> this
+        timestamp > incoming.timestamp -> this
 
         // breaking the ties based on discriminant
         discriminant < incoming.discriminant -> incoming

@@ -328,45 +328,37 @@ class SinglyLinkedList<T>(private var head: SinglyLinkedListNode<T>? = null) :
         TODO("Not yet implemented")
     }
 
+    /**
+     * Deletes the node at the given zero-based position and returns the deleted node.
+     * @param position [Int] zero-based index of the node to delete
+     * @return [SinglyLinkedListNode] the deleted node, or null if the list is empty
+     * @throws IllegalArgumentException if the position is negative or beyond the end of the list
+     */
     override fun deleteNodeAtPosition(position: Int): SinglyLinkedListNode<T>? {
+        require(position >= 0) { "Invalid position $position, position must not be negative" }
+
         if (head == null) {
             return null
         }
-        var currentNode = head
 
         if (position == 0) {
-            head = currentNode?.next
-            return currentNode
+            val deleted = head
+            head = deleted?.next
+            return deleted
         }
 
-        while (currentNode != null) {
-            for (x in 0 until position) {
-                currentNode = currentNode?.next
-
-                if (currentNode == null) {
-                   throw IllegalArgumentException("Invalid position $position found, reached end of list")
-                }
-            }
-            currentNode.data = currentNode.next!!.data
-            currentNode.next = if (currentNode.next != null) currentNode.next?.next else null
+        // walk to the node just before the one being deleted
+        var previous = head
+        for (ignored in 1 until position) {
+            previous = previous?.next
+            requireNotNull(previous) { "Invalid position $position found, reached end of list" }
         }
-        return head
-//
-//        var previous: SinglyLinkedListNode<T>? = null
-//        var count = 0
-//
-//        while (currentNode != null && count != position) {
-//            previous = currentNode
-//            currentNode = currentNode.next
-//            count++
-//        }
-//
-//        if (currentNode == null) {
-//            return currentNode
-//        }
-//
-//        previous?.next = currentNode.next
-//        return currentNode
+
+        val deleted = previous?.next
+        requireNotNull(deleted) { "Invalid position $position found, reached end of list" }
+
+        previous?.next = deleted.next
+        return deleted
     }
 
     override fun deleteNodeByKey(key: String) {
@@ -542,7 +534,8 @@ class SinglyLinkedList<T>(private var head: SinglyLinkedListNode<T>? = null) :
             return node
         }
 
-        // The linked list has a size of at least 2, so, we set 2 pointers. the current is the pointer to the current node
+        // The linked list has a size of at least 2, so, we set 2 pointers. the current is the pointer to the current
+        // node
         // the previous is a pointer reference to the node before the current pointer.
         var current = head
         var previous: SinglyLinkedListNode<T>? = head
@@ -594,12 +587,13 @@ class SinglyLinkedList<T>(private var head: SinglyLinkedListNode<T>? = null) :
 
         while (current != null) {
             if (seen.containsKey(current.data)) {
-                previous?.next = current
+                // skip the duplicate by linking the previous node to the node after it
+                previous?.next = current.next
             } else {
                 seen[current.data!!] = true
                 previous = current
             }
-            current = previous?.next
+            current = current.next
         }
 
         return head
@@ -607,6 +601,11 @@ class SinglyLinkedList<T>(private var head: SinglyLinkedListNode<T>? = null) :
 
     override fun nthToLastNode(n: Int): SinglyLinkedListNode<T>? {
         require(n >= 0) { "N $n must be greater than or equal to 0" }
+
+        if (head == null) {
+            return null
+        }
+
         require(n <= size()) { "N $n must be less than or equal to size of linked list" }
 
         var fastPointer = head

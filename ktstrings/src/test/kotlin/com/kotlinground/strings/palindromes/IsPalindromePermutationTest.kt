@@ -1,6 +1,7 @@
 package com.kotlinground.strings.palindromes
 
 import kotlin.test.Test
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class IsPalindromePermutationTest {
@@ -12,10 +13,10 @@ class IsPalindromePermutationTest {
  }
 
  @Test
- fun `should return true for 'This is not a palindrome permutation'`() {
+ fun `should return false for 'This is not a palindrome permutation'`() {
   val s = "This is not a palindrome permutation"
   val actual = isPalindromePermutation(s)
-  assertTrue(actual)
+  assertFalse(actual)
  }
 
  @Test

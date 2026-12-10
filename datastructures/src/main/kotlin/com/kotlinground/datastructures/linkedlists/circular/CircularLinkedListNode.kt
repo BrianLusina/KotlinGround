@@ -1,7 +1,7 @@
 package com.kotlinground.datastructures.linkedlists.circular
 
 import com.kotlinground.datastructures.linkedlists.LinkedListNode
-import java.security.MessageDigest
+import com.kotlinground.datastructures.linkedlists.generateKey
 
 /**
  * Representation of a CircularLinkedList Node
@@ -9,11 +9,7 @@ import java.security.MessageDigest
 data class CircularLinkedListNode<T>(
     override var data: T,
     override var next: CircularLinkedListNode<T>? = null,
-    override val key: String? = lazy {
-        val md = MessageDigest.getInstance("MD5")
-        val digest = md.digest(data.toString().toByteArray())
-        digest.toString()
-    }.toString()
+    override val key: String? = generateKey(data)
 ) : LinkedListNode<T> {
     override fun toString(): String {
         return "CircularLinkedListNode(data=$data, key=$key)"

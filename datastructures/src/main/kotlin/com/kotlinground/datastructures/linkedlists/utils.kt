@@ -8,5 +8,5 @@ import java.security.MessageDigest
 fun <T> generateKey(data: T): String {
     val md = MessageDigest.getInstance("MD5")
     val digest = md.digest(data.toString().toByteArray())
-    return digest.toString()
+    return digest.joinToString("") { "%02x".format(it) }
 }

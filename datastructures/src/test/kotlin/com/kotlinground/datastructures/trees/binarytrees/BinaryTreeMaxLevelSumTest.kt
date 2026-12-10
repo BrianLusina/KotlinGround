@@ -15,7 +15,7 @@ class BinaryTreeMaxLevelSumTest {
 
         val actual = tree.maxLevelSum()
 
-        assertEquals(4, actual)
+        assertEquals(2, actual)
     }
 
     @Test

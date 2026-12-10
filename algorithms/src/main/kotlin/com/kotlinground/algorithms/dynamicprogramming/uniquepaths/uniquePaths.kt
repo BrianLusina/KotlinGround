@@ -62,7 +62,8 @@ fun uniquePathsTopDown(m: Int, n: Int): Int {
 fun uniquePathsBottomUp(m: Int, n: Int): Int {
     var row = IntArray(n) { 1 }
 
-    for (i in 0 until m) {
+    // `row` already holds the first row, so only m - 1 more rows remain to be computed
+    for (i in 1 until m) {
         val newRow = IntArray(n) { 1 }
 
         for (j in n - 2 downTo  0) {

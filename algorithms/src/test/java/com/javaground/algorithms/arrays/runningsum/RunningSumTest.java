@@ -32,6 +32,6 @@ class RunningSumTest {
     @DisplayName("Running Sum")
     void runningSum(int[] nums, int[] expected) {
         int[] actual = RunningSum.runningSum(nums);
-        assertEquals(expected, actual);
+        assertArrayEquals(expected, actual);
     }
 }

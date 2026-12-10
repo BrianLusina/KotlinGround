@@ -5,7 +5,8 @@ package com.kotlinground.algorithms.stack.arithmetic
  * numbers, operators, and parentheses. The function assumes the expression
  * is properly formatted and returns the computed result as a Double.
  *
- * @param expression the mathematical expression to be evaluated, containing digits, operators (+, -, *, /), and parentheses.
+ * @param expression the mathematical expression to be evaluated, containing digits, operators (+, -, *, /), and
+ *   parentheses.
  * @return the result of evaluating the given mathematical expression.
  */
 fun evaluate(expression: String): Int {
@@ -33,6 +34,10 @@ fun evaluate(expression: String): Int {
             }
             else -> valuesStack.add(char.toString().toInt())
         }
+    }
+    // Any operator left over means an opening parenthesis was never closed
+    if (operatorStack.isNotEmpty()) {
+        throw NoSuchElementException("Missing closing parenthesis in expression: $expression")
     }
     return valuesStack.removeLast()
 }

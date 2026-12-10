@@ -97,7 +97,7 @@ fun restoreIpAddresses(s: String): List<String> {
             }
 
             // Backtrack, i.e. remove the dot to try placing it at the next position.
-            dots.remove(dots.size - 1)
+            dots.removeAt(dots.size - 1)
             ++curPos
         }
     }

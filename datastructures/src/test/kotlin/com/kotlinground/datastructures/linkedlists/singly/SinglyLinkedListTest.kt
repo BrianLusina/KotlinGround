@@ -96,10 +96,11 @@ class SingleLinkedListDeleteMiddleNodeTest {
         for (value in values) {
             singlyLinkedList.append(value)
         }
-        val expected = SinglyLinkedListNode(7)
+        val expected = 7
         val actual = singlyLinkedList.deleteMiddle()
 
-        assertEquals(expected, actual)
+        assertNotNull(actual)
+        assertEquals(expected, actual.data)
     }
 
     @Test
@@ -109,10 +110,11 @@ class SingleLinkedListDeleteMiddleNodeTest {
         for (value in values) {
             singlyLinkedList.append(value)
         }
-        val expected = SinglyLinkedListNode(7)
+        val expected = 7
         val actual = singlyLinkedList.deleteMiddle2Pointers()
 
-        assertEquals(expected, actual)
+        assertNotNull(actual)
+        assertEquals(expected, actual.data)
     }
 }
 
@@ -515,7 +517,7 @@ class SinglyLinkedDeleteNthLastNode {
             linkedList.append(d)
         }
 
-        val newHead = linkedList.deleteNthLastNode(0)
+        val newHead = linkedList.deleteNthLastNode(1)
         assertNotNull(newHead)
         assertEquals(newHead.data, 43)
 

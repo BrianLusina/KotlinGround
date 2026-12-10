@@ -98,9 +98,9 @@ class FixedSizedStackTest {
         val s = FixedSizedStack.forNullable<Int>(2)
         s.push(NullableWrapper(null))
         assertEquals(1, s.size)
-        assertNull(s.peek())
+        assertNull(s.peek().value)
         assertEquals(1, s.size)
-        assertNull(s.pop())
+        assertNull(s.pop().value)
         assertEquals(0, s.size)
         assertTrue(s.isEmpty)
     }

@@ -1,7 +1,7 @@
 package com.kotlinground.algorithms.floodfill
 
 import org.junit.jupiter.api.Test
-import kotlin.test.assertContentEquals
+import kotlin.test.assertEquals
 
 class FloodFillTest {
     @Test
@@ -12,7 +12,7 @@ class FloodFillTest {
         val color = 0
         val actual = floodFill(image, sr, sc, color)
         val expected = arrayOf(intArrayOf(0, 0, 0), intArrayOf(0, 0, 0))
-        assertContentEquals(expected, actual)
+        assertEquals(expected.map { it.toList() }, actual.map { it.toList() })
     }
 
     @Test
@@ -23,6 +23,6 @@ class FloodFillTest {
         val color = 2
         val actual = floodFill(image, sr, sc, color)
         val expected = arrayOf(intArrayOf(2, 2, 2), intArrayOf(2, 2, 0), intArrayOf(2, 0, 1))
-        assertContentEquals(expected, actual)
+        assertEquals(expected.map { it.toList() }, actual.map { it.toList() })
     }
 }

@@ -74,31 +74,24 @@ data class MergeableMap<K, V>(
         }
         .toMutableMap()
 
+    // The Map view only exposes live entries. Tombstones are bookkeeping for merges and are never visible here.
     override val entries: Set<Map.Entry<K, V>>
-        get() = TODO("Not yet implemented")
+        get() = map.mapValues { it.value.value }.entries
 
     override val keys: Set<K>
-        get() = TODO("Not yet implemented")
+        get() = map.keys
 
     override val size: Int
-        get() = TODO("Not yet implemented")
+        get() = map.size
 
     override val values: Collection<V>
-        get() = TODO("Not yet implemented")
+        get() = map.values.map { it.value }
 
-    override fun isEmpty(): Boolean {
-        TODO("Not yet implemented")
-    }
+    override fun isEmpty(): Boolean = map.isEmpty()
 
-    override fun get(key: K): V? {
-        TODO("Not yet implemented")
-    }
+    override fun get(key: K): V? = map[key]?.value
 
-    override fun containsValue(value: V): Boolean {
-        TODO("Not yet implemented")
-    }
+    override fun containsValue(value: V): Boolean = map.values.any { it.value == value }
 
-    override fun containsKey(key: K): Boolean {
-        TODO("Not yet implemented")
-    }
+    override fun containsKey(key: K): Boolean = map.containsKey(key)
 }

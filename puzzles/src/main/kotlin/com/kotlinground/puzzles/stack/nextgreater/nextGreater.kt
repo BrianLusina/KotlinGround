@@ -32,7 +32,7 @@ fun nextGreater(nums: IntArray): IntArray {
     val stack = Stack<Int>()
 
     // traverse the array from the last element in backward direction
-    for (i in nums.size - 1 downTo -1) {
+    for (i in nums.size - 1 downTo 0) {
 
         // while an element at top of stack is less than or equal to the current array element, we pop elements from the
         // stack

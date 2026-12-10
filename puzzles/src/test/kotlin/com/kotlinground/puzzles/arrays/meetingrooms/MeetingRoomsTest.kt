@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 class MeetingRoomsTest {
     @Test
     fun `should return 0 from input of A = ()`() {
-        val meetings = arrayOf(intArrayOf())
+        val meetings = emptyArray<IntArray>()
         val expected = 0
         val actual = findMinimumMeetingRooms(meetings)
         assertEquals(expected, actual)
@@ -37,7 +37,7 @@ class MeetingRoomsTest {
 
     @Test
     fun `should return 0 from input of A = () with priority queue`() {
-        val meetings = arrayOf(intArrayOf())
+        val meetings = emptyArray<IntArray>()
         val expected = 0
         val actual = findMinimumMeetingRoomsPriorityQueue(meetings)
         assertEquals(expected, actual)

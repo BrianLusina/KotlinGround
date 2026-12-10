@@ -20,8 +20,8 @@ class DoublyLinkedListTest {
     fun pushPop() {
         subject.append(10)
         subject.append(20)
-        assertEquals(20, subject.pop())
-        assertEquals(10, subject.pop())
+        assertEquals(20, subject.pop()?.data)
+        assertEquals(10, subject.pop()?.data)
     }
 
     @Test
@@ -44,15 +44,15 @@ class DoublyLinkedListTest {
     fun unshiftPop() {
         subject.prepend(10)
         subject.prepend(20)
-        assertEquals(10, subject.pop())
-        assertEquals(20, subject.pop())
+        assertEquals(10, subject.pop()?.data)
+        assertEquals(20, subject.pop()?.data)
     }
 
     @Test
     fun example() {
         subject.append(10)
         subject.append(20)
-        assertEquals(20, subject.pop())
+        assertEquals(20, subject.pop()?.data)
 
         subject.append(30)
         assertEquals(10, subject.shift())
@@ -60,7 +60,7 @@ class DoublyLinkedListTest {
         subject.prepend(40)
         subject.append(50)
         assertEquals(40, subject.shift())
-        assertEquals(50, subject.pop())
+        assertEquals(50, subject.pop()?.data)
         assertEquals(30, subject.shift())
     }
 }
@@ -165,7 +165,7 @@ class DoublyLinkedDeleteByKeyTest {
             linkedList.append(d)
         }
 
-        linkedList.deleteNodeByKey("5")
+        linkedList.deleteNodeByKey(generateKey(5))
 
         val actualHead = linkedList.headNode()
         assertNotNull(actualHead)

@@ -16,7 +16,7 @@ class SuccessfulPairsTest {
 
     @Test
     fun `spells = (3, 1, 2), potions = (8,5,8), success = 16 should return (2,0,2)`() {
-        val spells = intArrayOf(3, 1, 1)
+        val spells = intArrayOf(3, 1, 2)
         val potions = intArrayOf(8, 5, 8)
         val success = 16L
         val expected = intArrayOf(2, 0, 2)

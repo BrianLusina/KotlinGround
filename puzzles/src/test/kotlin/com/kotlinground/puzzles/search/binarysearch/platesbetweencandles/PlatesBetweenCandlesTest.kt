@@ -1,6 +1,6 @@
 package com.kotlinground.puzzles.search.binarysearch.platesbetweencandles
 
-import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Test
 
 class PlatesBetweenCandlesTest {
@@ -11,7 +11,7 @@ class PlatesBetweenCandlesTest {
         val expected = intArrayOf(2, 3)
         val actual = platesBetweenCandles(s, queries)
 
-        assertEquals(expected, actual)
+        assertArrayEquals(expected, actual)
     }
 
     @Test
@@ -22,7 +22,7 @@ class PlatesBetweenCandlesTest {
         val expected = intArrayOf(9, 0, 0, 0, 0)
         val actual = platesBetweenCandles(s, queries)
 
-        assertEquals(expected, actual)
+        assertArrayEquals(expected, actual)
     }
 
     @Test
@@ -32,6 +32,6 @@ class PlatesBetweenCandlesTest {
         val expected = intArrayOf(2)
         val actual = platesBetweenCandles(s, queries)
 
-        assertEquals(expected, actual)
+        assertArrayEquals(expected, actual)
     }
 }

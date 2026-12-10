@@ -1,7 +1,7 @@
 package com.kotlinground.datastructures.linkedlists.singly
 
 import com.kotlinground.datastructures.linkedlists.LinkedListNode
-import java.security.MessageDigest
+import com.kotlinground.datastructures.linkedlists.generateKey
 
 /**
  * Representation of a SinglyLinkedList Node
@@ -9,9 +9,5 @@ import java.security.MessageDigest
 data class SinglyLinkedListNode<T>(
     override var data: T,
     override var next: SinglyLinkedListNode<T>? = null,
-    override val key: String? = lazy {
-        val md = MessageDigest.getInstance("MD5")
-        val digest = md.digest(data.toString().toByteArray())
-        digest.toString()
-    }.toString()
+    override val key: String? = generateKey(data)
 ) : LinkedListNode<T>

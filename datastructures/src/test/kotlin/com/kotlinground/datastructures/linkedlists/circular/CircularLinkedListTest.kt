@@ -69,7 +69,10 @@ class CircularLinkedDeleteByKeyTest {
             linkedList.append(d)
         }
 
-        linkedList.deleteNodeByKey("7")
+        val keyOfNodeToDelete = linkedList.first { it.data == 5 }.key
+        assertNotNull(keyOfNodeToDelete)
+
+        linkedList.deleteNodeByKey(keyOfNodeToDelete)
 
         val actualHead = linkedList.headNode()
         assertNotNull(actualHead)

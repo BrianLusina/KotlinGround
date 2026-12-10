@@ -18,11 +18,11 @@ fun numOfSimilarGroups(strs: List<String>): Int {
         }
     }
 
-    val roots = IntRange(0, strsLength - 1)
+    // every group of similar strings shares a single root, so the number of distinct roots is the number of groups
+    return IntRange(0, strsLength - 1)
         .map { unionFind.find(it) }
-        .toList()
-
-    return roots.size
+        .toSet()
+        .size
 }
 
 fun areSimilar(s1: String, s2: String): Boolean {
@@ -36,7 +36,8 @@ fun areSimilar(s1: String, s2: String): Boolean {
             }
         }
     }
-    return false
 
-//    return diff.isEmpty() || (diff.size == 2 && diff[0] == diff[1][::-1])
+    // identical strings are similar, as are strings that differ by exactly one swap of two characters
+    // i.e. the 2 mismatched positions hold the same pair of characters, mirrored
+    return diff.isEmpty() || (diff.size == 2 && diff[0] == Pair(diff[1].second, diff[1].first))
 }

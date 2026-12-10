@@ -30,11 +30,11 @@ class RotatedSortedArray2Test {
     }
 
     @Test
-    fun `Should return true for nums = 1, 3, 5 and target = 0`() {
+    fun `Should return false for nums = 1, 3, 5 and target = 0`() {
         val nums = intArrayOf(1, 3, 5)
         val target = 0
         val actual = searchWithDuplicates(nums, target)
-        assertTrue(actual)
+        assertFalse(actual)
     }
 
     @Test
