@@ -25,6 +25,12 @@ allprojects {
         sourceCompatibility = JavaVersion.VERSION_16
     }
 
+    // Use the repository's detekt.yml on top of detekt's default rules
+    configure<io.gitlab.arturbosch.detekt.extensions.DetektExtension> {
+        config.setFrom(files("$rootDir/detekt.yml"))
+        buildUponDefaultConfig = true
+    }
+
     configure<JacocoPluginExtension> {
         toolVersion = Versions.JACOCO
         reportsDirectory.set(file("${layout.buildDirectory}/reports/jacoco"))

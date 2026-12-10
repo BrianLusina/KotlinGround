@@ -1,371 +1,68 @@
-autoCorrect: true
-failFast: false
+# Detekt configuration. It is applied on top of detekt's default rule set (buildUponDefaultConfig = true), so only the
+# differences from the defaults are listed here.
+#
+# This repository is a collection of algorithm, data structure, design pattern and concurrency snippets, so a few rules
+# that suit application code are relaxed. Test sources are already excluded from several rules by detekt's defaults.
 
-test-pattern: # Configure exclusions for test sources
-  active: true
-  patterns: # Test file regexes
-    - '.*/test/.*'
-    - '.*Test.kt'
-    - '.*Spec.kt'
-  exclude-rule-sets:
-    - 'comments'
-  exclude-rules:
-    - 'NamingRules'
-    - 'WildcardImport'
-    - 'MagicNumber'
-    - 'MaxLineLength'
-    - 'LateinitUsage'
-    - 'StringLiteralDuplication'
-
-build:
-  warningThreshold: 5
-  failThreshold: 100
-  weights:
-    complexity: 2
-    formatting: 1
-    LongParameterList: 1
-    comments: 1
-
-processors:
-  active: true
-  exclude:
-  # - 'FunctionCountProcessor'
-  # - 'PropertyCountProcessor'
-  # - 'ClassCountProcessor'
-  # - 'PackageCountProcessor'
-  # - 'KtFileCountProcessor'
-
-console-reports:
-  active: true
-  exclude:
-  #  - 'ProjectStatisticsReport'
-  #  - 'ComplexityReport'
-  #  - 'NotificationReport'
-  #  - 'FindingsReport'
-  #  - 'BuildFailureReport'
-
-output-reports:
-  active: true
-  exclude:
-  #  - 'PlainOutputReport'
-  #  - 'XmlOutputReport'
-
-potential-bugs:
-  active: true
-  DuplicateCaseInWhenExpression:
-    active: true
-  EqualsAlwaysReturnsTrueOrFalse:
+complexity:
+  # Algorithm snippets are naturally nested and use compound grid/bounds conditions
+  NestedBlockDepth:
     active: false
-  EqualsWithHashCodeExist:
-    active: true
-  InvalidLoopCondition:
+  ComplexCondition:
     active: false
-  WrongEqualsTypeParameter:
+  # Data structure classes and utility files group many small related functions
+  TooManyFunctions:
     active: false
-  IteratorHasNextCallsNextMethod:
-    active: false
-  ExplicitGarbageCollectionCall:
-    active: true
-  UnconditionalJumpStatementInLoop:
-    active: false
-  IteratorNotThrowingNoSuchElementException:
-    active: false
-  UnreachableCode:
-    active: true
-  LateinitUsage:
-    active: false
-    excludeAnnotatedProperties: ''
-    ignoreOnClassesPattern: ''
-  UnsafeCallOnNullableType:
-    active: false
-  UnsafeCast:
-    active: false
-  UselessPostfixExpression:
-    active: false
-
-performance:
-  active: true
-  ForEachOnRange:
-    active: true
-  SpreadOperator:
-    active: true
-  UnnecessaryTemporaryInstantiation:
-    active: true
+  # A few algorithms (e.g. circular array loop, rotting oranges) are inherently branch heavy
+  CyclomaticComplexMethod:
+    threshold: 20
+  # Parameterized test data can make a test function long
+  LongMethod:
+    excludes: ['**/test/**', '**/androidTest/**']
 
 exceptions:
-  active: true
-  ExceptionRaisedInUnexpectedLocation:
-    active: false
-    methodNames: 'toString,hashCode,equals,finalize'
+  # The coroutine demos throw Error and catch Throwable on purpose to show how exceptions and cancellation propagate
+  TooGenericExceptionThrown:
+    excludes: ['**/concurrency/**']
+  TooGenericExceptionCaught:
+    excludes: ['**/concurrency/**']
+  # Demos and stubs catch, print or throw exceptions without handling them to keep the focus on the pattern
   SwallowedException:
     active: false
-  TooGenericExceptionCaught:
-    active: true
-    exceptions:
-      - ArrayIndexOutOfBoundsException
-      - Error
-      - Exception
-      - IllegalMonitorStateException
-      - IndexOutOfBoundsException
-      - NullPointerException
-      - RuntimeException
-      - Throwable
-  TooGenericExceptionThrown:
-    active: true
-    exceptions:
-      - Error
-      - Exception
-      - NullPointerException
-      - RuntimeException
-      - Throwable
-  InstanceOfCheckForException:
-    active: false
-  NotImplementedDeclaration:
+  PrintStackTrace:
     active: false
   ThrowingExceptionsWithoutMessageOrCause:
     active: false
-    exceptions: 'IllegalArgumentException,IllegalStateException,IOException'
-  PrintStackTrace:
-    active: false
-  RethrowCaughtException:
-    active: false
-  ReturnFromFinally:
-    active: false
-  ThrowingExceptionFromFinally:
-    active: false
-  ThrowingExceptionInMain:
-    active: false
-  ThrowingNewInstanceOfSameException:
+
+naming:
+  # Files are named after the topic they demonstrate rather than after the single class they declare
+  MatchingDeclarationName:
     active: false
 
-empty-blocks:
-  active: true
-  EmptyCatchBlock:
-    active: true
-  EmptyClassBlock:
-    active: true
-  EmptyDefaultConstructor:
-    active: true
-  EmptyDoWhileBlock:
-    active: true
-  EmptyElseBlock:
-    active: true
-  EmptyFinallyBlock:
-    active: true
-  EmptyForBlock:
-    active: true
-  EmptyFunctionBlock:
-    active: true
-  EmptyIfBlock:
-    active: true
-  EmptyInitBlock:
-    active: true
-  EmptyKtFile:
-    active: true
-  EmptySecondaryConstructor:
-    active: true
-  EmptyWhenBlock:
-    active: true
-  EmptyWhileBlock:
-    active: true
-
-complexity:
-  active: true
-  LongMethod:
-    active: true
-    threshold: 20
-  NestedBlockDepth:
-    active: true
-    threshold: 3
-  LongParameterList:
-    active: true
-    threshold: 5
-  LargeClass:
-    active: true
-    threshold: 150
-  ComplexInterface:
+potential-bugs:
+  # Several design pattern demos iterate over small fixed collections
+  IteratorNotThrowingNoSuchElementException:
     active: false
-    threshold: 10
-    includeStaticDeclarations: false
-  ComplexMethod:
-    active: true
-    threshold: 10
-  MethodOverloading:
-    active: false
-    threshold: 5
-  TooManyFunctions:
-    active: true
-    thresholdInFiles: 10
-    thresholdInClasses: 10
-    thresholdInInterfaces: 10
-    thresholdInObjects: 10
-    thresholdInEnums: 10
-  ComplexCondition:
-    active: true
-    threshold: 3
-  LabeledExpression:
-    active: false
-  StringLiteralDuplication:
-    active: false
-    threshold: 2
-    ignoreAnnotation: true
-    excludeStringsWithLessThan5Characters: true
-    ignoreStringsRegex: '$^'
-
-code-smell:
-  active: true
-  FeatureEnvy:
-    threshold: 0.5
-    weight: 0.45
-    base: 0.5
 
 style:
-  active: true
-  ReturnCount:
-    active: true
-    max: 2
-  ThrowsCount:
-    active: true
-    max: 2
-  NewLineAtEndOfFile:
-    active: true
-  OptionalAbstractKeyword:
-    active: true
-  OptionalWhenBraces:
-    active: false
-  CollapsibleIfStatements:
-    active: false
-  EqualsNullCall:
-    active: false
-  ForbiddenComment:
-    active: true
-    values: 'TODO:,FIXME:,STOPSHIP:'
-  ForbiddenImport:
-    active: false
-    imports: ''
-  SpacingBetweenPackageAndImports:
-    active: false
-  LoopWithTooManyJumpStatements:
-    active: false
-    maxJumpCount: 1
-  MethodNameEqualsClassName:
-    active: false
-    ignoreOverriddenFunction: true
-  ModifierOrder:
-    active: true
-  MagicNumber:
-    active: true
-    ignoreNumbers: '-1,0,1,2'
-    ignoreHashCodeFunction: false
-    ignorePropertyDeclaration: false
-    ignoreConstantDeclaration: true
-    ignoreCompanionObjectPropertyDeclaration: true
-    ignoreAnnotation: false
-    ignoreNamedArgument: true
-    ignoreEnums: false
+  # Test files commonly use wildcard imports for assertions and have long test names and data
   WildcardImport:
-    active: true
-    excludeImports: 'java.util.*,kotlinx.android.synthetic.*'
-  SafeCast:
-    active: true
+    excludes: ['**/test/**', '**/androidTest/**']
   MaxLineLength:
-    active: true
-    maxLineLength: 120
-    excludePackageStatements: false
-    excludeImportStatements: false
-  PackageNaming:
-    active: true
-    packagePattern: '^[a-z]+(\.[a-z][a-z0-9]*)*$'
-  ClassNaming:
-    active: true
-    classPattern: '[A-Z$][a-zA-Z$]*'
-  EnumNaming:
-    active: true
-    enumEntryPattern: '^[A-Z$][a-zA-Z_$]*$'
-  FunctionNaming:
-    active: true
-    functionPattern: '^([a-z$][a-zA-Z$0-9]*)|(`.*`)$'
-  FunctionMaxLength:
+    excludes: ['**/test/**', '**/androidTest/**']
+  # Early-return guard clauses are idiomatic in algorithm snippets
+  ReturnCount:
     active: false
-    maximumFunctionNameLength: 30
-  FunctionMinLength:
+  # Literals such as sizes, bases and offsets are inherent to algorithm and concurrency demo snippets
+  MagicNumber:
     active: false
-    minimumFunctionNameLength: 3
-  VariableNaming:
-    active: true
-    variablePattern: '[a-z][A-Za-z0-9]*'
-    privateVariablePattern: '(_)?[a-z][A-Za-z0-9]*'
-  ObjectPropertyNaming:
-    active: true
-    propertyPattern: '[A-Za-z][_A-Za-z0-9]*'
-  TopLevelPropertyNaming:
-    active: true
-    constantPattern: '[A-Z][_A-Z0-9]*'
-    propertyPattern: '[a-z][A-Za-z\d]*'
-    privatePropertyPattern: '(_)?[a-z][A-Za-z0-9]*'
-  VariableMaxLength:
-    active: false
-    maximumVariableNameLength: 30
-  VariableMinLength:
-    active: false
-    minimumVariableNameLength: 3
-  ForbiddenClassName:
-    active: false
-    forbiddenName: ''
-  ProtectedMemberInFinalClass:
-    active: false
-  SerialVersionUIDInSerializableClass:
-    active: false
-  UnnecessaryParentheses:
-    active: false
-  UnnecessaryInheritance:
+  # TODO comments are used to track algorithms that are still to be implemented
+  ForbiddenComment:
     active: false
   UtilityClassWithPublicConstructor:
     active: false
-  DataClassContainsFunctions:
+  LoopWithTooManyJumpStatements:
     active: false
-    conversionFunctionPrefix: 'to'
-  UseDataClass:
-    active: false
-  UnnecessaryAbstractClass:
-    active: false
-  OptionalUnit:
-    active: false
-  OptionalReturnKeyword:
-    active: false
-  ExpressionBodySyntax:
-    active: false
-  UnusedImports:
-    active: false
-  NestedClassesVisibility:
-    active: false
-  RedundantVisibilityModifierRule:
-    active: false
+  # Pattern demos stub out methods that always return the same value
   FunctionOnlyReturningConstant:
     active: false
-    ignoreOverridableFunction: true
-    excludedFunctions: 'describeContents'
-
-comments:
-  active: true
-  CommentOverPrivateFunction:
-    active: true
-  CommentOverPrivateProperty:
-    active: true
-  UndocumentedPublicClass:
-    active: false
-    searchInNestedClass: true
-    searchInInnerClass: true
-    searchInInnerObject: true
-    searchInInnerInterface: true
-  UndocumentedPublicFunction:
-    active: false
-
-# *experimental feature*
-# Migration rules can be defined in the same config file or a new one
-migration:
-  active: true
-  imports:
-    # your.package.Class: new.package.or.Class
-    # for example:
-    # io.gitlab.arturbosch.detekt.api.Rule: io.gitlab.arturbosch.detekt.rule.Rule
