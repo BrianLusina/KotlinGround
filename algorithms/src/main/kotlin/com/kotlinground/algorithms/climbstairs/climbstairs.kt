@@ -9,7 +9,7 @@ fun climbStairs(n: Int): Int {
     var first = 1
     var second = 2
 
-    for (x in 3..n) {
+    for (ignored in 3..n) {
         val third = first + second
         first = second
         second = third

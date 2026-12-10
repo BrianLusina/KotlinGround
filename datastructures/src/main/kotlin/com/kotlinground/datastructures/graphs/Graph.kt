@@ -1,4 +1,3 @@
 package com.kotlinground.datastructures.graphs
 
-abstract class Graph<Node> {
-}
+abstract class Graph<Node>

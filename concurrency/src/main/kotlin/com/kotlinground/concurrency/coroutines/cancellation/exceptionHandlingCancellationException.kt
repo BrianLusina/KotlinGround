@@ -6,6 +6,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 object MyNonPropagatingException : CancellationException() {
+    // Keeps the object a singleton when it is deserialized, which is why it is never called directly
+    @Suppress("UnusedPrivateMember")
     private fun readResolve(): Any = MyNonPropagatingException
 }
 

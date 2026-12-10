@@ -54,7 +54,7 @@ fun orangesRotting(grid: Array<IntArray>): Int {
 
     // while we have a queue of rotten oranges, and there are still fresh oranges.
     while (queue.isNotEmpty() && fresh > 0) {
-        for (i in 0 until queue.size) {
+        for (ignored in 0 until queue.size) {
             // retrieve a position of a rotten orange
             val (row, col) = queue.removeFirst()
 

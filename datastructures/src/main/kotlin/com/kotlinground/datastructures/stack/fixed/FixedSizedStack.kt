@@ -32,14 +32,14 @@ class FixedSizedStack<T : Comparable<T>>(maxSize: Int) : Stack<T>() {
 
     override fun push(item: T) {
         if (currentSize == items.size) {
-            throw IllegalStateException("Stack overflow: capacity=${items.size}")
+            error("Stack overflow: capacity=${items.size}")
         }
         items[currentSize++] = item
     }
 
     override fun pop(): T {
         if (currentSize == 0) {
-            throw IllegalStateException("Stack underflow: empty stack")
+            error("Stack underflow: empty stack")
         }
         val idx = --currentSize
         @Suppress("UNCHECKED_CAST")
@@ -51,7 +51,7 @@ class FixedSizedStack<T : Comparable<T>>(maxSize: Int) : Stack<T>() {
 
     override fun peek(): T {
         if (currentSize == 0) {
-            throw IllegalStateException("Empty stack")
+            error("Empty stack")
         }
         @Suppress("UNCHECKED_CAST")
         return items[currentSize - 1] as T

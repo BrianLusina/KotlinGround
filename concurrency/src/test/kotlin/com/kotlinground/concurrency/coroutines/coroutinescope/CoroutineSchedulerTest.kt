@@ -118,7 +118,7 @@ class CoroutineSchedulerTest {
             print("Done3")
         }
 
-        for (i in 1..5) {
+        for (ignored in 1..5) {
             print(".")
             testDispatcher.scheduler.advanceTimeBy(1)
             testDispatcher.scheduler.runCurrent()

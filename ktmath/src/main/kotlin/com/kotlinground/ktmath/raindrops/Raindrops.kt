@@ -6,16 +6,17 @@ package com.kotlinground.ktmath.raindrops
 object Raindrops {
     fun convert(number: Int) : String{
         var output = ""
-        (1..number)
-                .asSequence()
-                .filter { number % it == 0 }
-                .forEach {
-                    when(it){
-                        3 -> output += "Pling"
-                        5 -> output += "Plang"
-                        7 -> output += "Plong"
-                    }
-                }
+        for (factor in 1..number) {
+            if (number % factor != 0) {
+                continue
+            }
+
+            when (factor) {
+                3 -> output += "Pling"
+                5 -> output += "Plang"
+                7 -> output += "Plong"
+            }
+        }
         if (output.isEmpty()){
             output = number.toString()
         }

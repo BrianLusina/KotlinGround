@@ -9,7 +9,7 @@ operator fun Number.rem(other: Int): Number {
         is Byte -> this.toByte().mod(other)
         is Double -> this.toDouble().mod(other.toDouble())
         is Float -> this.toFloat().mod(other.toDouble())
-        else -> throw RuntimeException("Unknown numeric type")
+        else -> throw IllegalArgumentException("Unknown numeric type")
     }
 }
 
@@ -21,7 +21,7 @@ operator fun Number.plus(other: Number): Number {
         is Byte -> this.toByte() + other.toByte()
         is Double -> this.toDouble() + other.toDouble()
         is Float -> this.toFloat() + other.toFloat()
-        else -> throw RuntimeException("Unknown numeric type")
+        else -> throw IllegalArgumentException("Unknown numeric type")
     }
 }
 
@@ -33,7 +33,7 @@ operator fun Any.rem(other: Int): Number {
         is Byte -> this.toByte().mod(other)
         is Double -> this.toDouble().mod(other.toDouble())
         is Float -> this.toFloat().mod(other.toDouble())
-        else -> throw RuntimeException("Unknown numeric type")
+        else -> throw IllegalArgumentException("Unknown numeric type")
     }
 }
 
@@ -45,7 +45,7 @@ operator fun Any.plus(other: Number): Number {
         is Byte -> this.toByte() + other.toByte()
         is Double -> this.toDouble() + other.toDouble()
         is Float -> this.toFloat() + other.toFloat()
-        else -> throw RuntimeException("Unknown numeric type")
+        else -> throw IllegalArgumentException("Unknown numeric type")
     }
 }
 
@@ -58,7 +58,7 @@ operator fun <T> T.plus(data: T): Any {
         is Byte -> this as Byte + data
         is Double -> this as Double + data
         else -> {
-            throw RuntimeException("Unsupported data type")
+            throw IllegalArgumentException("Unsupported data type")
         }
     }
 }

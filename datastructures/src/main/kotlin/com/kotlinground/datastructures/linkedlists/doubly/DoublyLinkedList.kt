@@ -308,7 +308,7 @@ class DoublyLinkedList<T>(private var head: DoublyLinkedListNode<T>? = null) :
 
     override fun swapNodes(dataOne: T, dataTwo: T) {
         if (head == null) {
-            throw Exception("Empty LinkedList")
+            error("Empty LinkedList")
         }
 
         if (dataOne == dataTwo) {
@@ -329,9 +329,6 @@ class DoublyLinkedList<T>(private var head: DoublyLinkedListNode<T>? = null) :
         if (currentOne == null || currentTwo == null) {
             return
         }
-
-        val tempOne = currentOne.data
-        val tempTwo = currentTwo.data
 
 //        currentOne.data = tempOne
 //        currentTwo.data = tempTwo

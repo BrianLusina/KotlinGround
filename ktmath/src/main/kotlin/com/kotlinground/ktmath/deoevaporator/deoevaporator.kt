@@ -6,5 +6,6 @@ import kotlin.math.ln
 const val PERCENTAGE = 100
 const val ONE = 1
 
-fun evaporator(content: Double, evap_per_day: Double, threshold: Double): Int =
-    ceil(ln(threshold / PERCENTAGE) / ln(ONE - (evap_per_day / PERCENTAGE))).toInt()
+@Suppress("UnusedParameter") // content is part of the problem signature, the result only depends on the rates
+fun evaporator(content: Double, evapPerDay: Double, threshold: Double): Int =
+    ceil(ln(threshold / PERCENTAGE) / ln(ONE - (evapPerDay / PERCENTAGE))).toInt()

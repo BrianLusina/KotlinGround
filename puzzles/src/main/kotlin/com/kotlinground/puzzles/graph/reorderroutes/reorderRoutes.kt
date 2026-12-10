@@ -24,10 +24,12 @@ package com.kotlinground.puzzles.graph.reorderroutes
  * @return [Int] minimum number of edges to re-arrange to ensure that each vertex is directly or indirectly connected to
  * the initial vertex
  */
+@Suppress("UnusedParameter") // n is part of the problem signature, the vertices are derived from the connections
 fun minReorder(n: Int, connections: Array<IntArray>): Int {
     var count = 0
 
-    // Adjacency list that contains list of pairs of nodes such that adj[node] contains all the neighbours of node in the
+    // Adjacency list that contains list of pairs of nodes such that adj[node] contains all the neighbours of node in
+    // the
     // form of [neighbour, sign] where neighbour is the neighbouring node and sign is the direction of the edge. If the
     // sign is 0, it's an 'artificial' edge, meaning it was added by the algorithm in order to get to this vertex, and 1
     // denotes that it's an 'original' edge, meaning that it's the original edge and no need to re-order that connection

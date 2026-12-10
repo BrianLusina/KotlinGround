@@ -17,8 +17,8 @@ object Pangrams {
         return i == i or (1 shl ('Z') + 1 - 'A') - 1
     }
 
-    val alphaLength = 26
-    fun isPangramX(input: String) = input.lowercase().replace(Regex("[^a-z]"), "").toSet().size == alphaLength
+    private const val ALPHA_LENGTH = 26
+    fun isPangramX(input: String) = input.lowercase().replace(Regex("[^a-z]"), "").toSet().size == ALPHA_LENGTH
 
 }
 

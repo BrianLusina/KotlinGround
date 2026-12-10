@@ -13,7 +13,7 @@ class BrowserHistory(homepage: String) {
     }
 
     fun back(steps: Int): String {
-        for (i in 0 until steps) {
+        for (ignored in 0 until steps) {
             if (currentNode.previous != null) {
                 currentNode = currentNode.previous!!
             }
@@ -22,7 +22,7 @@ class BrowserHistory(homepage: String) {
     }
 
     fun forward(steps: Int): String {
-        for (i in 0 until steps) {
+        for (ignored in 0 until steps) {
             if (currentNode.next != null) {
                 currentNode = currentNode.next!!
             }

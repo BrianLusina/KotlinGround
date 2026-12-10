@@ -1,6 +1,5 @@
 package com.kotlinground.datastructures.hashmap
 
-import java.lang.Exception
 
 /**
  * Describes a HashMap/HashTable with a size. The size will be used to determine where to place items in the HashTable
@@ -41,7 +40,7 @@ class HashTable(private val size: Int) {
      * Gets the Item from the HashMap/HashTable given its key if available. Will throw a KeyError if no such key exists
      * @param key: Key to use to retrieve an item from the HashMap
      * @return: Data item of the item
-     * @throws Exception KeyError if the key does not exist
+     * @throws NoSuchElementException if the key does not exist
      */
     fun get(key: Int): Any {
         val hashIndex = hashFunction(key)
@@ -50,13 +49,13 @@ class HashTable(private val size: Int) {
         if (foundItem != null) {
             return foundItem.data
         }
-        throw Exception("Key $key not found")
+        throw NoSuchElementException("Key $key not found")
     }
 
     /**
      * Removes an item from the HashMap/HashTable given its key. Raises a Key error if the key does not exist.
      * @param key: key to use to retrieve the item and delete it
-     * @throws Exception
+     * @throws NoSuchElementException if the key does not exist
      */
     fun remove(key: Int) {
         val hashIndex = hashFunction(key)
@@ -65,7 +64,7 @@ class HashTable(private val size: Int) {
                 table[hashIndex].removeAt(index)
             }
         }
-        throw Exception("Key $key not found")
+        throw NoSuchElementException("Key $key not found")
     }
 
 }

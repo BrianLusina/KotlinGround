@@ -1,6 +1,6 @@
 package com.kotlinground.datastructures.hashset
 
-class MyHashSet() {
+class MyHashSet {
 
     /** Initialize your data structure here. */
     var hash = HashSet<Int>()

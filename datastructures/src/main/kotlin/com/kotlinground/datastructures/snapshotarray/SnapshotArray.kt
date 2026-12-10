@@ -44,7 +44,7 @@ class SnapshotArray(length: Int) {
         return snapId - 1
     }
 
-    fun get(index: Int, snap_id: Int): Int {
-        return histories[index].floorEntry(snap_id).value
+    fun get(index: Int, snapshotId: Int): Int {
+        return histories[index].floorEntry(snapshotId).value
     }
 }

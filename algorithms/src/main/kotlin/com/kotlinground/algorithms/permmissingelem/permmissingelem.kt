@@ -8,8 +8,8 @@ package com.kotlinground.algorithms.permmissingelem
 fun permMissingElement(numbers: IntArray): Int {
     var missingElement = numbers.size + 1
 
-    numbers.forEachIndexed { index, it ->
-        missingElement = missingElement xor it xor (index + 1)
+    numbers.forEachIndexed { index, number ->
+        missingElement = missingElement xor number xor (index + 1)
     }
 
     return missingElement

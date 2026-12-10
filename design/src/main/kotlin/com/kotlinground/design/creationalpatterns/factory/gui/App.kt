@@ -6,7 +6,7 @@ import java.util.*
 
 class App(val factory: GUIFactory) {
     private val button: Button = factory.createButton()
-    private val checkbox: Checkbox = factory.createCheckBox()
+    val checkbox: Checkbox = factory.createCheckBox()
 
     fun paintButton() {
         button.paint()
@@ -31,7 +31,7 @@ fun main() {
     } else if (config.os.contains("mac")) {
         MacFactory()
     } else {
-        throw Exception("Unknown OS ${config.os}")
+        error("Unknown OS ${config.os}")
     }
 
     val app = App(factory)

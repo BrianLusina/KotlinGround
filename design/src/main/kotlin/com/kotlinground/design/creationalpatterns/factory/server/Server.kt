@@ -20,7 +20,7 @@ class Server(private val port: Long) {
 }
 
 fun main() {
-    val server = Server.withPort(8080)
-    val server2 = Server.withPort("8081")
-    val server3 = Server(8082)
+    Server.withPort(8080)
+    Server.withPort("8081")
+    Server(8082)
 }

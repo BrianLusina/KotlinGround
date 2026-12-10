@@ -25,6 +25,6 @@ fun createPiece(notation: String): ChessPiece {
         'r' -> Rook(file, rank)
         'n' -> Knight(file, rank)
         'b' -> Bishop(file, rank)
-        else -> throw Exception("Unknown piece $type")
+        else -> throw IllegalArgumentException("Unknown piece $type")
     }
 }

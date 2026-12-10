@@ -1,4 +1,4 @@
-package com.kotlinground.puzzles.grains.scrabblescore
+package com.kotlinground.puzzles.scrabblescore
 
 /**
  * @author lusinabrian on 04/12/17.

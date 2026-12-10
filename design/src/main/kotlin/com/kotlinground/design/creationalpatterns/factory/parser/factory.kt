@@ -6,6 +6,6 @@ fun property(prop: String): Property {
     return when (name) {
         "port" -> IntProperty(name, value.trim().toInt())
         "environment" -> StringProperty(name, value.trim())
-        else -> throw Exception("Unknown property $name")
+        else -> throw IllegalArgumentException("Unknown property $name")
     }
 }

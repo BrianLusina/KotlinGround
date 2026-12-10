@@ -24,7 +24,7 @@ open class DynamicSizedStack<T : Comparable<T>>: Stack<T>() {
 
     override fun pop(): T {
         if (items.isEmpty()) {
-            throw IllegalStateException("Stack underflow: empty stack")
+            error("Stack underflow: empty stack")
         }
         currentSize--
         return items.removeAt(currentSize)
@@ -32,7 +32,7 @@ open class DynamicSizedStack<T : Comparable<T>>: Stack<T>() {
 
     override fun peek(): T {
         if (items.isEmpty()) {
-            throw IllegalStateException("Stack is empty")
+            error("Stack is empty")
         }
         return items[currentSize - 1]
     }

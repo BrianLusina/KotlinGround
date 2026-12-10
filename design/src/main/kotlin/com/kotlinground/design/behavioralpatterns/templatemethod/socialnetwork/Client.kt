@@ -25,7 +25,7 @@ fun main() {
         1 -> Facebook(userName, password)
         2 -> Twitter(userName, password)
         else -> {
-            throw RuntimeException("Unknown choice provided")
+            throw IllegalArgumentException("Unknown choice provided")
         }
     }
 

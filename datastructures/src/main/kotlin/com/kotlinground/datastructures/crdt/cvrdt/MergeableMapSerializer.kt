@@ -12,7 +12,12 @@ import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.encoding.decodeStructure
 import kotlinx.serialization.encoding.encodeStructure
 
-class MergeableMapSerializer<K, V>(keySerializer: KSerializer<K>, valueSerializer: KSerializer<V>) :
+// kotlinx.serialization requires a serializer parameter for every type argument, even though the value serializer is
+// not used until the map's values are serialized
+class MergeableMapSerializer<K, V>(
+    keySerializer: KSerializer<K>,
+    @Suppress("UnusedPrivateProperty") valueSerializer: KSerializer<V>
+) :
     KSerializer<MergeableMap<K, V>> {
 
 //    private val mapSerializer = MapSerializer(keySerializer, MergeableValue(valueSerializer))

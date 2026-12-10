@@ -1,4 +1,4 @@
-package com.kotlinground.puzzles.arrays.array_three_pointers
+package com.kotlinground.puzzles.arrays.arraythreepointers
 
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test

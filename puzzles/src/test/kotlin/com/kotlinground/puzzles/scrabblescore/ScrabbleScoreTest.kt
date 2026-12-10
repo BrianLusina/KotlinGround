@@ -1,4 +1,4 @@
-package com.kotlinground.puzzles.grains.scrabblescore
+package com.kotlinground.puzzles.scrabblescore
 
 import org.junit.Test
 import org.junit.runner.RunWith

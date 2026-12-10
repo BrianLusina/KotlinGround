@@ -11,7 +11,7 @@ class Manager {
         return Memory(thoughts.toList())
     }
 
-    fun `what was I thinking about back then`(memory: Memory) {
+    fun whatWasIThinkingAboutBackThen(memory: Memory) {
         memory.restore()
     }
 
@@ -39,6 +39,6 @@ fun main() {
         think("No, actually, let's implement Pineapple Launcher")
     }
     michael.printThoughts()
-    michael.`what was I thinking about back then`(memento)
+    michael.whatWasIThinkingAboutBackThen(memento)
     michael.printThoughts()
 }

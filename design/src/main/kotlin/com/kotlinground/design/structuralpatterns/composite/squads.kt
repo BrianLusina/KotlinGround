@@ -8,8 +8,8 @@ interface Trooper {
 typealias PointsOfDamage = Long
 typealias Meters = Double
 
-val RIFLE_DAMAGE = 3L
-val REGULAR_SPEED: Meters = 1.0
+const val RIFLE_DAMAGE = 3L
+const val REGULAR_SPEED: Meters = 1.0
 
 interface Weapon {
     fun attack(): PointsOfDamage

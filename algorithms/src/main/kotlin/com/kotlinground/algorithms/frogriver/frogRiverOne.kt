@@ -1,4 +1,4 @@
-package com.kotlinground.algorithms.frogJumps.frogriver
+package com.kotlinground.algorithms.frogriver
 
 /**
  * Returns the earliest time that a frog can jump to the other side of the river.

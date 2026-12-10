@@ -63,7 +63,8 @@ fun searchWithDuplicates(nums: IntArray, target: Int): Boolean {
         // we search the left sorted portion
         else if (nums[left] < nums[middle]) {
             // if our target is greater than a left value and less than the middle value then we need to move our
-            // right pointer to the middle - 1(right before the midpoint) else we move left pointer to the middle plus 1,
+            // right pointer to the middle - 1(right before the midpoint) else we move left pointer to the middle plus
+            // 1,
             if (nums[left] <= target && target < nums[middle]) {
                 // this means our target is in the left sorted portion
                 right = middle - 1
@@ -74,7 +75,8 @@ fun searchWithDuplicates(nums: IntArray, target: Int): Boolean {
         }
         // right sorted portion
         else if (nums[left] > nums[middle]) {
-            // if the target greater than the middle value and less than or equal to a right value. Then the left pointer
+            // if the target greater than the middle value and less than or equal to a right value. Then the left
+            // pointer
             // is moved to the middle +1(right after the middle), denoting that the search should be happening on the
             // right. Else we move the right pointer to the left i.e. middle - 1(right before the middle) e
             if (nums[middle] < target && target <= nums[right]) {

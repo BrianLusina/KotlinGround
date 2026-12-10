@@ -9,7 +9,7 @@ fun nthTribonacci(n: Int): Int {
     var second = 1
     var third = 1
 
-    for (x in 3..n) {
+    for (ignored in 3..n) {
         val fourth = first + second + third
         first = second
         second = third

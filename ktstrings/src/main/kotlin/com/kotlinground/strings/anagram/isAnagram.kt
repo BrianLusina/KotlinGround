@@ -36,7 +36,8 @@ fun isAnagram(s: String, t: String): Boolean {
     }
 
     // Finally, check each key in the map. If a given key's count is not equal to 0, then the algorithm exits
-    // early as it's not possible to have a character count of more than 0 for strings that are anagrams, since the above
+    // early as it's not possible to have a character count of more than 0 for strings that are anagrams, since the
+    // above
     // loop should have reduced the character count to 0. This shows a discrepancy, meaning there is an extra character
     // in a string that is not in another string
     for ((_, count) in map) {

@@ -23,7 +23,9 @@ suspend fun main() = coroutineScope {
         } finally {
             println("Finally")
             // this block can run for as long as it needs to clean up resources. However, suspension is not allowed
-            println("will always be printed. Use the finally block to cleanup. Close DB connections, file handlers, etc")
+            println(
+                "will always be printed. Use the finally block to cleanup. Close DB connections, file handlers, etc"
+            )
 
             // this is ignored
             launch {

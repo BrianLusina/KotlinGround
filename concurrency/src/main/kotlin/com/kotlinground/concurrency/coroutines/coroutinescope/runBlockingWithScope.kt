@@ -31,7 +31,8 @@ fun main() = runBlocking(CoroutineName("Parent")) {
     println(b)
 
     // In the example below, we can observe that “After” will be printed at the end because coroutineScope will not
-    // finish until all its children are finished. Furthermore, CoroutineName is appropriately passed from parent to child.
+    // finish until all its children are finished. Furthermore, CoroutineName is appropriately passed from parent to
+    // child.
 
     println("Before")
     longTask()

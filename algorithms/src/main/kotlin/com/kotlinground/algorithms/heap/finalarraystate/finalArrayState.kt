@@ -38,7 +38,7 @@ fun getFinalStateScan(nums: IntArray, k: Int, multiplier: Int): IntArray {
 
     val n: Int = nums.size
 
-    for (j in 0..<k) {
+    for (ignored in 0..<k) {
         // Find the index of the smallest element in the array
         var minIndex = 0
         for (i in 0..<n) {

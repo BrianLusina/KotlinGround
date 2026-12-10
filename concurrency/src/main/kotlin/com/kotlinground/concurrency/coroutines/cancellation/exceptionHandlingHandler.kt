@@ -26,6 +26,8 @@ suspend fun main(): Unit = runBlocking {
     delay(3000)
 
     // output
-    // Caught java.lang.Error: Some error in [com.kotlinground.concurrency.coroutines.cancellation.ExceptionHandlingHandlerKt$main$2$invokeSuspend$$inlined$CoroutineExceptionHandler$1@563e0731, StandaloneCoroutine{Cancelling}@1f8c95ae, Dispatchers.Default]
+    // Caught java.lang.Error: Some error in
+    // [...ExceptionHandlingHandlerKt$main$2$invokeSuspend$$inlined$CoroutineExceptionHandler$1@563e0731,
+    // StandaloneCoroutine{Cancelling}@1f8c95ae, Dispatchers.Default]
     //Will be printed
 }

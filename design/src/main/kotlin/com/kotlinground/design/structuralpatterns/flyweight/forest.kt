@@ -10,6 +10,8 @@ package com.kotlinground.design.structuralpatterns.flyweight
 // separate object which lots of individual tree objects can
 // reference.
 data class TreeType(val name: String, val color: String, val texture: String) {
+    // Drawing is left out as this example only demonstrates sharing the tree type data
+    @Suppress("UnusedParameter", "EmptyFunctionBlock")
     fun draw(canvas: String, x: Long, y: Long) {}
 }
 

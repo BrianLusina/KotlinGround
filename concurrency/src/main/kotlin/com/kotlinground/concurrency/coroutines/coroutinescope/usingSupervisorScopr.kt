@@ -8,7 +8,8 @@ import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
 
 /**
- * The [supervisorScope] function also behaves like [coroutineScope]—it creates a [CoroutineScope] that inherits from the
+ * The [supervisorScope] function also behaves like [coroutineScope]—it creates a [CoroutineScope] that inherits from
+ * the
  * outer scope and calls the specified suspend block. The difference is that it overrides the context’s [Job] with
  * [SupervisorJob], so it’s not canceled when a child raises an exception.
  */

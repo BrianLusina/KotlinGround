@@ -4,7 +4,8 @@ import com.kotlinground.datastructures.trees.trie.Trie
 
 /**
  * Finds all index pairs [i, j] such that the substring `text[i .. j]` is present in the provided list of words.
- * The index pairs are returned in lexicographically sorted order, first by the value of `i` and then by the value of `j`.
+ * The index pairs are returned in lexicographically sorted order, first by the value of `i` and then by the value of
+ * `j`.
  *
  * @param text the input string in which the substrings are to be searched
  * @param words a list of strings representing the words to be searched in the text

@@ -941,7 +941,7 @@
             * Puzzles
               * Arrays
                 * Array Three Pointers
-                  * [Minimize](https://github.com/BrianLusina/KotlinGround/blob/master/puzzles/src/main/kotlin/com/kotlinground/puzzles/arrays/array_three_pointers/minimize.kt)
+                  * [Minimize](https://github.com/BrianLusina/KotlinGround/blob/master/puzzles/src/main/kotlin/com/kotlinground/puzzles/arrays/arraythreepointers/minimize.kt)
                 * Candy
                   * [Candy](https://github.com/BrianLusina/KotlinGround/blob/master/puzzles/src/main/kotlin/com/kotlinground/puzzles/arrays/candy/candy.kt)
                 * Canplaceflowers
@@ -1047,7 +1047,7 @@
     * Test
               * Arrays
                 * Array Three Pointers
-                  * [Minimizetest](https://github.com/BrianLusina/KotlinGround/blob/master/puzzles/src/test/kotlin/com/kotlinground/puzzles/arrays/array_three_pointers/MinimizeTest.kt)
+                  * [Minimizetest](https://github.com/BrianLusina/KotlinGround/blob/master/puzzles/src/test/kotlin/com/kotlinground/puzzles/arrays/arraythreepointers/MinimizeTest.kt)
                 * Candy
                   * [Candytest](https://github.com/BrianLusina/KotlinGround/blob/master/puzzles/src/test/kotlin/com/kotlinground/puzzles/arrays/candy/CandyTest.kt)
                 * Canplaceflowers

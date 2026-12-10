@@ -19,7 +19,8 @@ class MyCalendar(private val calendar: TreeMap<Int, Int> = TreeMap()) {
      *  with calendar[idx-1] and calendar[idx].
      *
      * Complexity: n is the number of events booked
-     * - Time Complexity: O(nlog(n)). For each new event, we search that the event is legal in O(log(n)) time then insert
+     * - Time Complexity: O(nlog(n)). For each new event, we search that the event is legal in O(log(n)) time then
+     *   insert
      * in O(log(n)) time.
      *
      * - Space Complexity: O(n), the size of the structure used

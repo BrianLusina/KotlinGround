@@ -23,17 +23,19 @@ class CodecFactory {
         fun extract(file: VideoFile): Codec = when (file.codecType) {
             "mp4" -> Mpeg4CompressionCodec()
             "ogg" -> Mpeg4CompressionCodec()
-            else -> throw Exception("Unknown codec")
+            else -> throw IllegalArgumentException("Unknown codec")
         }
     }
 }
 
 class BitRateReader {
     companion object {
+        @Suppress("UnusedParameter")
         fun read(videoFile: VideoFile, codec: Codec): VideoFile {
             return videoFile
         }
 
+        @Suppress("UnusedParameter")
         fun convert(buffer: VideoFile, codec: Codec): VideoFile {
             return buffer
         }
@@ -41,6 +43,7 @@ class BitRateReader {
 }
 
 class AudioMixer {
+    @Suppress("UnusedParameter")
     fun fix(videoFile: VideoFile): File = File("tmp")
 }
 
@@ -63,5 +66,5 @@ class VideoConversion {
 
 fun main() {
     val vc = VideoConversion()
-    val mp4Video = vc.convertVideo("video.ogg", "mp4")
+    vc.convertVideo("video.ogg", "mp4")
 }

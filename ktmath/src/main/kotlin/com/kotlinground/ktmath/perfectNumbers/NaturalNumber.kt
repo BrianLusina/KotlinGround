@@ -5,9 +5,7 @@ enum class Classification {
 }
 
 fun classify(naturalNumber: Int): Classification {
-    if(naturalNumber <= 0){
-        throw RuntimeException()
-    }
+    require(naturalNumber > 0) { "Only natural numbers can be classified, got $naturalNumber" }
 
     //get the aliquot sum .ie. sum of factors of a number
     val aliquotSum = getAliquotSum(naturalNumber)

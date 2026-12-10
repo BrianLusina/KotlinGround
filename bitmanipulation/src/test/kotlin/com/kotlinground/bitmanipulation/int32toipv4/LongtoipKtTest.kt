@@ -19,7 +19,7 @@ class LongtoipKtTest {
 
     @Test
     fun randomTest() {
-        for (test in 1..100) {
+        for (ignored in 1..100) {
             val ip = Random.nextUInt()
             assertEquals(solution(ip), longToIP(ip))
         }

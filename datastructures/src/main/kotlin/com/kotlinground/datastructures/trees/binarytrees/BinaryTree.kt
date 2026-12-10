@@ -438,7 +438,7 @@ open class BinaryTree<T : Comparable<T>>(private var root: BinaryTreeNode<T>? = 
 
             var sumAtCurrentLevel = 0
 
-            for (i in levels.size downTo 1) {
+            for (ignored in levels.size downTo 1) {
                 val node = levels.poll()
                 sumAtCurrentLevel += node.data as Int
 
@@ -524,7 +524,7 @@ open class BinaryTree<T : Comparable<T>>(private var root: BinaryTreeNode<T>? = 
             val levelSize = fifoQueue.size
             val currentLevel = arrayListOf<BinaryTreeNode<T>>()
 
-            for (i in 0 until levelSize) {
+            for (ignored in 0 until levelSize) {
                 val node = fifoQueue.dequeue()
                 currentLevel.add(node)
 

@@ -108,10 +108,10 @@ class TV : Device {
 
 fun main() {
     val tv = TV()
-    val tvRemote = Remote(tv)
-    val advancedTvRemote = AdvancedRemote(tv)
+    Remote(tv)
+    AdvancedRemote(tv)
 
     val radio = Radio()
-    val radioRemote = Remote(radio)
-    val advancedRadioRemote = AdvancedRemote(radio)
+    Remote(radio)
+    AdvancedRemote(radio)
 }

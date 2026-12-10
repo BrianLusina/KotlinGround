@@ -238,12 +238,8 @@ class SinglyLinkedList<T>(private var head: SinglyLinkedListNode<T>? = null) :
     }
 
     override fun alternateSplit(): Pair<SinglyLinkedListNode<T>, SinglyLinkedListNode<T>> {
-        if (head == null) {
-            throw IllegalArgumentException("Cannot split linked list with no head")
-        }
-        if (head!!.next == null) {
-            throw IllegalArgumentException("Cannot split linked list with only 1 node")
-        }
+        require(head != null) { "Cannot split linked list with no head" }
+        require(head!!.next != null) { "Cannot split linked list with only 1 node" }
 
         var current = head
         val first = current
@@ -420,7 +416,7 @@ class SinglyLinkedList<T>(private var head: SinglyLinkedListNode<T>? = null) :
 
         var current = head
 
-        for (x in 0 until middleIndex - 1) {
+        for (ignored in 0 until middleIndex - 1) {
             current = current?.next
         }
 
@@ -458,9 +454,7 @@ class SinglyLinkedList<T>(private var head: SinglyLinkedListNode<T>? = null) :
 
         val lengthOfLinkedList = size()
 
-        if (n < 0 || n > lengthOfLinkedList) {
-            throw IllegalArgumentException("Position $n is out of bounds")
-        }
+        require(n in 0..lengthOfLinkedList) { "Position $n is out of bounds" }
 
         if (head?.next == null) {
             return head
@@ -491,7 +485,7 @@ class SinglyLinkedList<T>(private var head: SinglyLinkedListNode<T>? = null) :
 
     override fun swapNodes(dataOne: T, dataTwo: T) {
         if (head == null) {
-            throw Exception("Empty LinkedList")
+            error("Empty LinkedList")
         }
 
         if (dataOne == dataTwo) {

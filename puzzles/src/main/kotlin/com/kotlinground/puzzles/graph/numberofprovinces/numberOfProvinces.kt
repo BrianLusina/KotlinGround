@@ -8,7 +8,8 @@ package com.kotlinground.puzzles.graph.numberofprovinces
  *  - Time Complexity: O(n^2).
  *      Initializing the visited array takes O(n) time.
  *      The dfs function visits each node once, which takes O(n) time because there are n nodes in total.
- *      From each node, we iterate over all possible edges using graph[node] which takes O(n) time for each visited node.
+ *      From each node, we iterate over all possible edges using graph[node] which takes O(n) time for each visited
+ * node.
  *      As a result, it takes a total of O(n^2) time to visit all the nodes and iterate over its edges.
  *
  *  - Space Complexity: O(n)
@@ -16,7 +17,8 @@ package com.kotlinground.puzzles.graph.numberofprovinces
  *    Recursion call stack used by dfs can have no more than n elements in the worst case. It would take up to O(n)
  *    space in that case.
  *
- * @param isConnected [Array]: 2D Array denoting an adjacency list where the index is a city and the values at that index
+ * @param isConnected [Array]: 2D Array denoting an adjacency list where the index is a city and the values at that
+ *   index
  * denote interconnectivity with 1 showing a direct connection and 0 showing no connection
  *
  * @return [Int]: Number of connected components or number of graphs from the list

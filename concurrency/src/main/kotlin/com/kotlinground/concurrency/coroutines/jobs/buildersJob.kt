@@ -15,12 +15,10 @@ fun main() = runBlocking {
         println("Test")
     }
 
-    val deferred: Deferred<String> = async {
+    async {
         delay(1000)
         "test"
     }
-
-    val anotherJob: Job = deferred
 
     println(coroutineContext.job.isActive) //true
 

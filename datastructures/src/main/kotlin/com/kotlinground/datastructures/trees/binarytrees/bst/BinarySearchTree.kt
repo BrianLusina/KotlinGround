@@ -20,7 +20,8 @@ open class BinarySearchTree<T : Comparable<T>>(private var root: BinaryTreeNode<
          * Constructs a balanced binary search tree from a sorted list of comparable elements.
          *
          * @param values A sorted list of comparable elements used to construct the binary search tree.
-         * @return A `BinarySearchTree` constructed from the given sorted list of values, or `null` if the list is empty.
+         * @return A `BinarySearchTree` constructed from the given sorted list of values, or `null` if the list is
+         *   empty.
          */
         fun <T: Comparable<T>> constructTree(values: List<T>): BinarySearchTree<T>? {
             if (values.isEmpty()) {
@@ -126,7 +127,8 @@ open class BinarySearchTree<T : Comparable<T>>(private var root: BinaryTreeNode<
                 return node
                 // if the current node is the one we want to delete
             } else {
-                // if the current node has no left child, we delete it by returning it's right child (and it's subtree if
+                // if the current node has no left child, we delete it by returning it's right child (and it's subtree
+                // if
                 // existent) to be its parent's new subtree
                 return if (node.left == null) {
                     node.right

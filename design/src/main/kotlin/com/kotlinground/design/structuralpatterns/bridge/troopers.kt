@@ -8,8 +8,8 @@ interface Trooper {
 typealias PointsOfDamage = Long
 typealias Meters = Double
 
-val RIFLE_DAMAGE = 3L
-val REGULAR_SPEED: Meters = 1.0
+const val RIFLE_DAMAGE = 3L
+const val REGULAR_SPEED: Meters = 1.0
 
 interface Weapon {
     fun attack(): PointsOfDamage
@@ -50,7 +50,7 @@ data class StormTrooper(private val weapon: Weapon, private val legs: Legs) : Tr
 }
 
 fun main() {
-    val stormTrooper = StormTrooper(Rifle(), RegularLegs())
-    val flameTrooper = StormTrooper(FlameThrower(), RegularLegs())
-    val scoutTrooper = StormTrooper(Rifle(), AthleticLegs())
+    StormTrooper(Rifle(), RegularLegs())
+    StormTrooper(FlameThrower(), RegularLegs())
+    StormTrooper(Rifle(), AthleticLegs())
 }

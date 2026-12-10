@@ -13,13 +13,16 @@ class UnionFind(private val size: Int) {
     /**
      * Adds a connection between p and q
      */
+    // TODO: not implemented yet, see the complete implementation in the sets package
+    @Suppress("UnusedParameter", "EmptyFunctionBlock")
     fun union(p: Int, q: Int) {
-
     }
 
     /**
      * Component identifier for p
      */
+    // TODO: not implemented yet, see the complete implementation in the sets package
+    @Suppress("UnusedParameter", "FunctionOnlyReturningConstant")
     fun find(p: Int): Int {
         return 0
     }

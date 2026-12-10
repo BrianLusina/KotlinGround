@@ -17,7 +17,8 @@ import com.kotlinground.datastructures.trees.binarytrees.bst.BinarySearchTree
  * the [Comparable] interface to support ordering.
  * @constructor Initializes the tree with an optional root node.
  */
-class ThreadedBinarySearchTree<T : Comparable<T>>(private var root: BinaryTreeNode<T>? = null) : BinarySearchTree<T>()  {
+class ThreadedBinarySearchTree<T : Comparable<T>>(private var root: BinaryTreeNode<T>? = null) :
+    BinarySearchTree<T>() {
     override fun insertTreeNode(data: T): BinaryTreeNode<T>? {
         val r = root
         if (r == null) {

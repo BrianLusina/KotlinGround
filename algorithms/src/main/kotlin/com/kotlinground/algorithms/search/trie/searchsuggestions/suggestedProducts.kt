@@ -16,9 +16,11 @@ import kotlin.math.min
  * Here we treat string comparison in sorting as O(1). O(nlog(n)) comes from the sorting and O(mlog(n)) comes from
  * running binary search on products m times.
  *
- * In Java there is an additional complexity of O(m^2) due to Strings being immutable, here m is the length of searchWord.
+ * In Java there is an additional complexity of O(m^2) due to Strings being immutable, here m is the length of
+ * searchWord.
  *
- * Space complexity : Varies between O(1) and O(n) where n is the length of products, as it depends on the implementation
+ * Space complexity : Varies between O(1) and O(n) where n is the length of products, as it depends on the
+ * implementation
  * used for sorting. We ignore the space required for output as it does not affect the algorithm's space complexity.
  *
  * Space required for output is O(m) where m is the length of the search word.

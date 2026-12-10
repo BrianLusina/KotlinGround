@@ -81,7 +81,8 @@ abstract class LinkedList<Node, T> : Iterable<Node> {
      * The assumption here is that n is the number of nodes in the linked
      *
      * Time O(n): This is because the algorithm iterates through each node in the linked list to find data values in
-     * each node that equal the provided data argument in the abstract function. This is both for the worst and best case as
+     * each node that equal the provided data argument in the abstract function. This is both for the worst and best
+     * case as
      * each node in the linked list has to be checked
      *
      * Space O(1): no extra space is required other than the value being incremented for each node whose data element

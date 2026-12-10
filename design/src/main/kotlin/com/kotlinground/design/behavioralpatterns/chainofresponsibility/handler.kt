@@ -1,10 +1,13 @@
 package com.kotlinground.design.behavioralpatterns.chainofresponsibility
 
 data class Request(val email: String, val question: String) {
+    // Stubbed to return a constant to keep the example focused on the chain of handlers
+    @Suppress("FunctionOnlyReturningConstant")
     fun isKnownEmail(): Boolean {
         return true
     }
 
+    @Suppress("FunctionOnlyReturningConstant")
     fun isFromJuniorDev(): Boolean {
         return false
     }
@@ -35,20 +38,16 @@ fun handleRequest(r: Request) {
 }
 
 val authentication = fun(next: Handler) = fun(request: Request): Response {
-    if (!request.isKnownEmail()) {
-        throw IllegalArgumentException()
-    }
+    require(request.isKnownEmail()) { "Unknown email: ${request.email}" }
     return next(request)
 }
 
 val basicValidation = fun(next: Handler) = fun(request: Request): Response {
-    if (request.email.isEmpty() || request.question.isEmpty()) {
-        throw IllegalArgumentException()
-    }
+    require(request.email.isNotEmpty() && request.question.isNotEmpty()) { "Email and question must not be empty" }
     return next(request)
 }
 
-val finalResponse = fun() = fun(request: Request): Response {
+val finalResponse = fun() = fun(@Suppress("UnusedParameter") request: Request): Response {
     return Response("I don't know")
 }
 

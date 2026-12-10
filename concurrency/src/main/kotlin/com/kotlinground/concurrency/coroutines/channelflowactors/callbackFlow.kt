@@ -20,6 +20,7 @@ private interface CallbackBasedApi<T> {
     fun unregister(cb: Callback<T>)
 }
 
+@Suppress("UnusedPrivateMember") // kept as an example of wrapping a callback based API in a flow
 private fun <T> flowFrom(api: CallbackBasedApi<T>): Flow<T> = callbackFlow {
     val callback = object : Callback<T> {
         override fun onNextValue(value: T) {

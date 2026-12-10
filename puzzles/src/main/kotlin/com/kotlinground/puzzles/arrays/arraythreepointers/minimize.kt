@@ -1,4 +1,4 @@
-package com.kotlinground.puzzles.arrays.array_three_pointers
+package com.kotlinground.puzzles.arrays.arraythreepointers
 
 import kotlin.math.abs
 
@@ -13,8 +13,10 @@ import kotlin.math.abs
  *     If the new result is less than the current result, change it to the new result.
  *     Increment the pointer of the array which contains the minimum.
  *
- *     Note that we increment the pointer of the array which has the minimum, because our goal is to decrease the difference.
- *     Increasing the maximum pointer is definitely going to increase the difference. Increasing the second maximum pointer
+ *     Note that we increment the pointer of the array which has the minimum, because our goal is to decrease the
+ * difference.
+ *     Increasing the maximum pointer is definitely going to increase the difference. Increasing the second maximum
+ * pointer
  *     can potentially increase the difference (however, it certainly will not decrease the difference).
  */
 fun minimize(a: List<Int>, b: List<Int>, c: List<Int>): Int {

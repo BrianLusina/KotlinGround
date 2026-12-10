@@ -24,9 +24,7 @@ object Michael : Canary, ProductManager {
     }
 }
 
-interface Canary {
-
-}
+interface Canary
 
 interface QA {
     fun doesMyCodeWork(): Boolean

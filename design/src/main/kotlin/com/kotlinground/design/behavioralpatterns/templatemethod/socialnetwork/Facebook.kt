@@ -37,7 +37,8 @@ class Facebook(override var username: String, override var password: String) : N
                 i++
             }
         } catch (ex: InterruptedException) {
-            ex.printStackTrace()
+            // restore the interrupted status so callers further up the stack can react to the interruption
+            Thread.currentThread().interrupt()
         }
     }
 }

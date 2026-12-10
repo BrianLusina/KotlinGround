@@ -20,7 +20,8 @@ import java.util.UUID
  * @param T The type of data stored in the vertex.
  * @property data The data associated with the vertex.
  * @property id The unique identifier for the vertex. Defaults to a randomly generated UUID.
- * @property adjacentVertices A map of adjacent vertices, where the key is the ID of the vertex, and the value is the vertex itself.
+ * @property adjacentVertices A map of adjacent vertices, where the key is the ID of the vertex, and the value is the
+ *   vertex itself.
  * @property properties A set of properties associated with the vertex, stored as key-value pairs.
  * @property edges The set of edges associated with this vertex.
  */

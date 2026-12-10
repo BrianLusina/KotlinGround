@@ -52,7 +52,7 @@ class RandomizedSet<T> {
      */
     fun getRandom(): T {
         if (map.isEmpty()) {
-            throw Exception("RandomizedSet is empty")
+            error("RandomizedSet is empty")
         }
 
         return data.random()

@@ -7,7 +7,8 @@ import com.kotlinground.datastructures.trees.TreeNode
  * data, references to its left and right child nodes, and additional properties such as height,
  * degree, and depth for tree operations.
  *
- * @param T The type of data held in the AVL tree node. The data type must implement [Comparator] for comparison purposes.
+ * @param T The type of data held in the AVL tree node. The data type must implement [Comparator] for comparison
+ *   purposes.
  * @property data The data stored in the node.
  * @property left Reference to the left child node. Defaults to `null` if there is no left child.
  * @property right Reference to the right child node. Defaults to `null` if there is no right child.

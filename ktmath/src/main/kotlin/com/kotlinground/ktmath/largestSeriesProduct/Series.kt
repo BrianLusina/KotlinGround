@@ -9,8 +9,7 @@ class Series(val input : String){
 
     init {
         // validity check
-        if(input.any { !Character.isDigit(it) } )
-            throw IllegalArgumentException()
+        require(input.all { Character.isDigit(it) }) { "Input must only contain digits: $input" }
 
         // map all characters to Long
         digits = input.map { it.toString().toLong() }
@@ -22,9 +21,7 @@ class Series(val input : String){
 
     fun getLargestProduct(n : Int) : Long{
         // validity check
-        if(n < 0 || n > digits.size){
-            throw IllegalArgumentException()
-        }
+        require(n in 0..digits.size) { "Span $n must be between 0 and ${digits.size}" }
 
         return digits.windowed(n).map { product(it) }.max() ?: 0
     }

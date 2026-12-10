@@ -24,7 +24,8 @@ class MessagesRepositoryV2 {
 
 /**
  * This takes slightly over 1 seconds to execute because of the use of a dispatcher with limited parallelism set to 1,
- * so, when a coroutine suspends, other coroutines can use the thread, increasing performance & utilization of the single
+ * so, when a coroutine suspends, other coroutines can use the thread, increasing performance & utilization of the
+ * single
  * thread
  */
 suspend fun main() {

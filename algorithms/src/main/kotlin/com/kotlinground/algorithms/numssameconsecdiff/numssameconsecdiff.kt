@@ -48,7 +48,7 @@ fun numsSameConsecDiff(n: Int, k: Int): IntArray {
 
     var queue = IntRange(1, 9).toList().toIntArray()
 
-    for (level in 0 until n - 1) {
+    for (ignored in 0 until n - 1) {
         val nextQueue = mutableListOf<Int>()
 
         for (num in queue) {

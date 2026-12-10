@@ -49,6 +49,8 @@ class Snail : WhatCanHappen {
         }
     }
 
+    // Intentionally does nothing, the snail has no reaction when it calms down
+    @Suppress("EmptyFunctionBlock")
     override fun calmAgain() {
     }
 }

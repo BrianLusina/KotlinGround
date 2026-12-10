@@ -10,7 +10,8 @@ suspend fun main() = coroutineScope {
         delay(1000)
     }
 
-    // this can be used to free resources, The callback function takes in an exception which is nullable. if the exception
+    // this can be used to free resources, The callback function takes in an exception which is nullable. if the
+    // exception
     // is null, the job finished with no exception.
     // If the coroutine was cancelled, the throwable is a CancellationException
     // the exception that finished a coroutine.

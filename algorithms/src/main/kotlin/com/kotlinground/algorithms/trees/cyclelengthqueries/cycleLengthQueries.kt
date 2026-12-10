@@ -1,5 +1,6 @@
 package com.kotlinground.algorithms.trees.cyclelengthqueries
 
+@Suppress("UnusedParameter") // n is part of the problem signature, the tree depth is implied by the queries
 fun cycleLengthQueries(n: Int, queries: Array<IntArray>): IntArray {
     val numberOfQueries: Int = queries.size
     val result = IntArray(numberOfQueries)

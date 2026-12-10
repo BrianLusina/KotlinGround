@@ -21,7 +21,7 @@ class FindRepeatedDnaSequencesTest {
 
     @ParameterizedTest
     @MethodSource("cases")
-    fun findRepeatedDnaSequencesTest(input: String, expected: List<String>) {
+    fun repeatedDnaSequences(input: String, expected: List<String>) {
         assertEquals(expected, findRepeatedDnaSequences(input))
     }
 
